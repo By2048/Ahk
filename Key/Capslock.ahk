@@ -43,7 +43,7 @@ CL := Map(
 
 CLG := Gui()
 
-OutputDebug "> Init ID | " CLG.Hwnd
+OutputDebug "> Init CapsLock Gui ID | " CLG.Hwnd
 
 ClG.status := "Hide"
 ClG.SetFont("s12 cBlack")
@@ -84,14 +84,14 @@ For key, pos In CL
 {
     if ( ClG.status == "Show" )
         return
-    OutputDebug "CL Down | "
+    OutputDebug " > CL Down"
     CLG.Show(Format("x{} y{} w{} h{} NoActivate", 0, 0, Screen.w, Screen.h))
     ClG.status := "Show"
 }
 
 ~*CapsLock Up::
 {
-    OutputDebug "CL Up | "
+    OutputDebug " > CL Up"
     SetCapsLockState("Off")
     CLG.Hide()
     ClG.status := "Hide"
@@ -230,7 +230,7 @@ CapsLock & LAlt::
     key := StrReplace(A_ThisHotkey, "CapsLock &", "")
     key := StrReplace(key, "~", "")
     key := Trim(key)
-    OutputDebug "Keys | " key
+    OutputDebug " > CL | " key
     if ( ! CL.Has(key) )
         return
     pos := CL.Get(key)
