@@ -6,13 +6,13 @@ Disk :=
     Software : "D:\" ,
     Data     : "E:\" ,
     Temp     : "T:\" ,
-    Cache    : "V:\" ,
 }
 
 Folders :=
 {
-    Temp  : "T:\#\" ,
-    Cache : "V:\#\" ,
+    Temp     : "T:\#\"          ,
+    Cache    : "V:\"            ,
+    Download : "T:\%Download\"  ,
 }
 
 Folders.Columns :=
