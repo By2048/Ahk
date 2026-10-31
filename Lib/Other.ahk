@@ -26,44 +26,30 @@ CheckColor(color_a, color_b, offset:=9)
 
 
 ; 顺序切换数组项
-LoopList(data, current, step:=+1, circle:=false)
+LoopList(data, current, step := 1, circle := false)
 {
-    next_index  := 0
-    check_match := false
-
-    for ( loop_item in data ) {
-        if ( loop_item == current ) {
-            check_match := true
-            if ( step == +1 )
-                if ( A_Index < data.Length )
-                    next_index := A_Index + 1
-                else {
-                    if ( circle )
-                        next_index := +1
-                    else
-                        next_index := -1
-                }
-            if ( step == -1 )
-                if ( A_Index > 1 )
-                    next_index := A_Index - 1
-                else {
-                    if ( circle )
-                        next_index := -1
-                    else
-                        next_index := +1
-                }
+    idx := 0
+    for i, v in data {
+        if (v == current) {
+            idx := i
             break
         }
     }
 
-    if ( ! check_match )
-        if ( step == +1 )
-            next_index := +1
-        else if ( step == -1 )
-            next_index := -1
-        else
-            next_index := +1
+    if (!idx)
+        return step == -1 ? data[data.Length] : data[1]
 
-    current := data[next_index]
-    return current
+    if (step == 1) {
+        if (idx < data.Length)
+            return data[idx + 1]
+        return circle ? data[1] : current
+    }
+
+    if (step == -1) {
+        if (idx > 1)
+            return data[idx - 1]
+        return circle ? data[data.Length] : current
+    }
+
+    return data[1]
 }
