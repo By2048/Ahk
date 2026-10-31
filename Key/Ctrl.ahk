@@ -34,16 +34,16 @@
  >^-::Run EXE("Notepad3")
  >^=::Run PSLMini LN("Script\Software") "VSCode.ps1 --profile #Temp ", Disk.Temp, "Hide"
 
- >^[::Run LNK("Cache")
+ >^[::Run LNK("Download")
  >^]::Run LNK("Sync")
  >^\::Run LNK("ToDo")
 
->^`;::Run LNK("Download")
+>^`;::Run Folders.Temp
  >^'::Run Disk.Temp
 
  >^,::Run EXE("FDM")
  >^.::Run EXE("qBittorrent")
- >^/::Run EXE("NeeView")
+ >^/::Run EXE("NeeView") " --folderlist=" Folders.Temp
 
   >^Up:: MoveWindowOffset(   0 , -10 )
 >^Down:: MoveWindowOffset(   0 , +10 )
@@ -64,15 +64,19 @@
 >^Delete:: Run Disk.Data
 >^AppsKey::Run PSLMini LN("Script\Software") "VSCode.ps1 --profile #Default " LN("Config\VSCode") "Windows.code-workspace ", LN("Temp"), "Hide"
 
-
 >^CapsLock::{
     ; command := PSLMini LN("Script\Software") "Chrome.ps1 chat.deepseek.com"
     ; Run command, A_InitialWorkingDir, "Hide"
     Run "D:\DeepSeek\DeepSeek Harness.exe"
 }
 
+
 RCtrl & RShift::Run PSLMini LN("Script\Software") "Chrome.ps1",        Disk.Temp, "Hide"
 RCtrl & LShift::Run PSLMini LN("Script\Software") "ChromeDefault.ps1", Disk.Temp, "Hide"
+
+RCtrl & RWin::Send "^w"
+RCtrl & RAlt::Send "!{F4}"
+
 
 Arg.ctrl_show    := False
 Arg.ctrl_content := ""
