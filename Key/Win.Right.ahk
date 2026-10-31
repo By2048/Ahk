@@ -19,7 +19,7 @@
 >#]::Send "{Media_Next}"
 
 ; 显示隐藏任务栏
->#/::
+>#`::
 {
     rule := "ahk_exe explorer.exe ahk_class Shell_TrayWnd"
     if ( ! WinExist(rule) ) {

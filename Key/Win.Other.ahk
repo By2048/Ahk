@@ -28,6 +28,9 @@ LWin & Tab::{
     }
 }
 
+; 调整窗口大小
+RWin & RAlt:: MoveWindowQuick("Mini")
+RWin & RCtrl::MoveWindowQuick("Main")
 
 ; 切换 虚拟网卡 系统代理
 RWin & LShift::
