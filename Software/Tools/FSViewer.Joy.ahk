@@ -1,25 +1,25 @@
 ﻿
-Numpad8::Joy("U")
-Numpad2::Joy("D")
-Numpad4::Joy("L")
-Numpad6::Joy("R")
+Numpad8::FVJoy("U")
+Numpad2::FVJoy("D")
+Numpad4::FVJoy("L")
+Numpad6::FVJoy("R")
 
-Numpad9::Joy("Up"   )
-Numpad3::Joy("Down" )
-Numpad7::Joy("Left" )
-Numpad1::Joy("Right")
+Numpad9::FVJoy("Up"   )
+Numpad3::FVJoy("Down" )
+Numpad7::FVJoy("Left" )
+Numpad1::FVJoy("Right")
 
-NumpadAdd:: Joy("Add" )
-NumpadMult::Joy("Mult")
-NumpadDiv:: Joy("Div" )
-NumpadSub:: Joy("Sub" )
+NumpadAdd:: FVJoy("Add" )
+NumpadMult::FVJoy("Mult")
+NumpadDiv:: FVJoy("Div" )
+NumpadSub:: FVJoy("Sub" )
 
-Numpad0::    Joy("Zero" )
-NumpadEnter::Joy("Enter")
+Numpad0::    FVJoy("Zero" )
+NumpadEnter::FVJoy("Enter")
 
 ;------------------------------------------------;
 
-Joy(key)
+FVJoy(key)
 {
     Switch key
     {

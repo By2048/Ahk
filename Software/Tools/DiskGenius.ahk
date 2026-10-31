@@ -7,7 +7,8 @@ DiskGenius_Backup_Path := "A:\Backup\Disk"
 #HotIf CheckWindowActive( "DiskGenius" , "#32770" , "设置保存目录列表文件路径" )
 
     ; 备份磁盘树
-    F1::{
+    F1::
+    {
         path := ControlGetText("Edit1", "A")
         if ( ! InStr(path, "(") && ! InStr(path, ")") ) {
             Send "!s"
@@ -34,7 +35,8 @@ DiskGenius_Backup_Path := "A:\Backup\Disk"
 #HotIf CheckWindowActive( "DiskGenius" )
 
     ; 备份磁盘树
-    F1::{
+    F1::
+    {
         Send "{AppsKey}"
         Sleep 123
         Send "{Down 23}"

@@ -5,7 +5,8 @@ RegisterPosition( "NeeView__设置" , Position(-100 , -100) )
 
 NeeView :=
 {
-    Delete : False
+    Delete   : False ,
+    MoveBook : False ,
 }
 
 
@@ -14,12 +15,14 @@ NeeView :=
 
 #HotIf CheckWindowActive( "NeeView" ) && ( NeeView.Delete == True )
 
-    Insert::{
+    Insert::
+    {
         Send "{Enter}"
         NeeView.Delete := False
     }
 
-    Delete::{
+    Delete::
+    {
         Send "{Esc}"
         NeeView.Delete := False
     }
@@ -29,7 +32,7 @@ NeeView :=
 
 #HotIf CheckWindowActive( "NeeView" )
 
-    Help::VSCodeWorkSpace("NeeView")
+    >^AppsKey::VSCodeWorkSpace("NeeView")
 
     Delete::
     {
@@ -38,6 +41,7 @@ NeeView :=
     }
 
     a::
+    i::
     b::
     g::
     l::
@@ -47,7 +51,8 @@ NeeView :=
             Send "+" A_ThisHotkey
     }
 
-    Space::{
+    Space::
+    {
         if ( InStr(A_PriorHotkey , A_ThisHotkey) && ( A_TimeSincePriorHotkey < 456 ) )
             Send "{F24}"
     }
@@ -55,25 +60,42 @@ NeeView :=
     ~RWin::
     {
         Send "{Blind}{vkFF}"
+        scale  := 1.2
+        offset := 7
+        width  := 531 * scale
+        height := 555 * scale
+
+        x := Screen2.x + Screen2.w - width - offset
+        y := Screen2.y + Screen2.h - height - offset
+        if ( Abs(window.y - y) < 9 )
+            y := y - Taskbar.h
+        pos_right := [ x, y, width, height ]
+
+        x := Screen2.x + offset
+        y := Screen2.y + Screen2.h - height - offset
+        if ( Abs(window.y - y) < 9 )
+            y := y - Taskbar.h
+        pos_left := [ x, y, width, height ]
+
+        if ( window.title == "历史记录" )
+            MoveWindowPosition( pos_left )
+        if ( window.title == "书架" )
+            MoveWindowPosition( pos_right )
+    }
+
+    #\::
+    {
         scale := 1.2
         title := window.title
         if ( InStr(title, "书架") ) {
-            w := 500 * scale
-            h := 555 * scale
-            x := Screen2.x + Screen2.w - w - 10
-            y := Screen2.y + Screen2.h - h - 10
-            if ( Abs(window.y - y) < 9 )
-                y := y - Taskbar.h
-            MoveWindowPosition( [x, y, w, h] )
+            w := 666
+            h := 1234
+            MoveWindowPosition( Position( 9 , "Center" , w , h ) )
         }
         if ( InStr(title, "页面列表") ) {
-            w := 545 * scale
-            h := 555 * scale
-            x := Screen2.x + 10
-            y := Screen2.y + Screen2.h - h - 10
-            if ( Abs(window.y - y) < 9 )
-                y := y - Taskbar.h
-            MoveWindowPosition( [x, y, w, h] )
+            w := 2200
+            h := 1300
+            MoveWindowPosition( Position( w , h ) )
         }
     }
 

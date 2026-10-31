@@ -44,11 +44,6 @@ fsviewer_activate_left_menu()
 
     ControlFocus(ctl, "A")
 
-    ; #Include *i %A_InitialWorkingDir%\Config\Debug.ahk
-    ; OutputDebug ctl_x "|" ctl_y "|" ctl_w "|" ctl_h
-    ; DebugGuiControl(ctl_x, ctl_y, ctl_w, ctl_h)
-    ; MouseMove(pos_x, pos_y, 0)
-
     MouseGetPos(&mouse_x, &mouse_y)
 
     MouseClick("Left", pos_x, pos_y , 1, 0)
