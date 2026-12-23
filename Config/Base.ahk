@@ -83,3 +83,13 @@ JQB :=
     Phone   : A_ScriptDir . "\Data\JQB_Phone"   ,
     Windows : A_ScriptDir . "\Data\JQB_Windows"
 }
+
+; 注册表信息保存位置
+Reg_Path := "HKEY_CURRENT_USER\SOFTWARE\AutoHotkey"
+
+; 设置软件大小比例 Main Mini
+Windows_Main := [ 5/6 , 8/9 ]
+Windows_Mini := [ 3/5 , 3/4 ]
+
+; 缓存过期时间 毫秒
+Cache_Expire_Time := 666
