@@ -76,7 +76,7 @@ HelpText(data:="", xy:="right_down", screen_name:="screen1", sleep_time:=0)
     G.Add("Text", Format("+Center +Border vTextContent x{} y{}", text_x, text_y), data)
     G["TextContent"].GetPos(&text_x, &text_y, &text_w, &text_h)
 
-    screen_config := {}
+    screen_config := Screen
     screen_id := ScreenNameToId(screen_name)
     screen_id := screen_id > Screens.Count ? screen_id - 1 : screen_id
     screen_id := screen_id > Screens.Count ? screen_id - 1 : screen_id
