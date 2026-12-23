@@ -62,6 +62,12 @@ RegisterPosition( "qBittorrent__zip" , Position(1800 , 900) )
     ^l::Return
 
     ; 复制文件名
-    ^+c::Send "{AppsKey}cn"
+    ^+c::{
+        Send "{AppsKey}cn"
+        HelpText(A_Clipboard, "Center", "Screen", 999)
+    }
+
+    ; #\::MoveWindowDefault()
+    ; #\::MoveWindowBackup()
 
 #HotIf

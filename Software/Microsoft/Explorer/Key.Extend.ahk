@@ -63,8 +63,11 @@ er_set_filename(name)
         RenameToMd5(path)
 }
 
-<!j::{
+; 子文件夹内上移
+<!j::
+{
     Send "{Blind}{vkFF}"
+    Sleep 123
     path := ErGetFocusedItem()
     paths := ErGetSelectedItems()
     if ( ! DirExist(path) )
@@ -77,6 +80,8 @@ er_set_filename(name)
     Send "{Backspace}"
     Sleep 456
     Send "^v"
+    Sleep 234
+    Send "{Alt}hsi" ; 反选
 }
 
 

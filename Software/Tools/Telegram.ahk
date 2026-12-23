@@ -95,6 +95,10 @@ Telegram :=
     ;     Send title
     ; }
 
+    !F4::Send "!{F13}"
+
+    !\::Send "!{Home}!0"
+
     ~*LButton::{
         try {
             Telegram.LastTitle := WinGetTitle("A")
@@ -116,13 +120,13 @@ Telegram :=
     #BackSpace::Return
     #+BackSpace::Return
 
-    <#p::
-    <#\::
-    <#+\::
-    <#[::
-    <#]::
-    <#+[::
-    <#+]::
+    >#p::
+    >#\::
+    >#+\::
+    >#[::
+    >#]::
+    >#+[::
+    >#+]::
     {
         Send "{Blind}{vkFF}"
         if ( window.title == "SavedMessages" && InStr(A_ThisHotkey, "#\") ) {

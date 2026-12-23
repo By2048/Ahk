@@ -43,10 +43,13 @@ Loop {
     }
 
     ; Windows系统文件操作
-    if ( win_class == "#32770" || win_class == "OperationStatusWindow" ) {
+    if ( win_class == "#32770" || win_class == "OperationStatusWindow" )
+    {
         if ( InStr(win_title, "属性") ) {
-            win_x := window.screen.x + window.screen.w/2 - win_w/2
-            win_y := window.screen.y + window.screen.h/2 - win_h/2
+            ; win_x := window.screen.x + window.screen.w/2 - win_w/2
+            ; win_y := window.screen.y + window.screen.h/2 - win_h/2
+            win_x := screen.x + screen.w/2 - win_w/2
+            win_y := screen.y + screen.h/2 - win_h/2
             SetWindow(win_x, win_y, win_w, win_h)
             continue
         }

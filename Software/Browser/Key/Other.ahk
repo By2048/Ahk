@@ -18,4 +18,5 @@ Insert & Enter::    Send "^+n"
 
 ; 刷新
 Delete::Delete
-Delete & Insert::Send "!{Home}"
+Delete & Insert::Send "!{Home}"  ;在当前标签页中打开主页
+Delete & BackSpace::Send "!+n"   ;在活动标签页中打开拆分视图

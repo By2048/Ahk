@@ -1,6 +1,8 @@
 ﻿
 RegisterSoftware( "NeeView" , "NeeView" )
 
+RegisterHelpInfo( "NeeView" , "Software\Tools\NeeView.help" )
+
 RegisterPosition( "NeeView__设置" , Position(-100 , -100) )
 
 NeeView :=
@@ -30,19 +32,28 @@ NeeView :=
 #HotIf
 
 
+
+#HotIf CheckWindowActive( "NeeView" , "" , "页面列表" )
+
+    Esc::WinClose("A")
+
+#HotIf
+
+
+
 #HotIf CheckWindowActive( "NeeView" )
 
-    >^AppsKey::VSCodeWorkSpace("NeeView")
+    Help::VSCodeWorkSpace("NeeView")
 
-    Delete::
+    ~Delete::
     {
         Send "{Delete}"
         NeeView.Delete := True
     }
 
     a::
-    i::
     b::
+    i::
     g::
     l::
     c::
@@ -60,10 +71,9 @@ NeeView :=
     ~RWin::
     {
         Send "{Blind}{vkFF}"
-        scale  := 1.2
         offset := 7
-        width  := 531 * scale
-        height := 555 * scale
+        width  := 531
+        height := 555
 
         x := Screen2.x + Screen2.w - width - offset
         y := Screen2.y + Screen2.h - height - offset
@@ -79,20 +89,20 @@ NeeView :=
 
         if ( window.title == "历史记录" )
             MoveWindowPosition( pos_left )
-        if ( window.title == "书架" )
+        else if ( window.title == "书架" )
             MoveWindowPosition( pos_right )
+        else
+            MoveWindowCenter()
     }
 
     #\::
     {
-        scale := 1.2
-        title := window.title
-        if ( InStr(title, "书架") ) {
+        if ( InStr(window.title, "书架") ) {
             w := 666
             h := 1234
             MoveWindowPosition( Position( 9 , "Center" , w , h ) )
         }
-        if ( InStr(title, "页面列表") ) {
+        if ( InStr(window.title, "页面列表") ) {
             w := 2200
             h := 1300
             MoveWindowPosition( Position( w , h ) )

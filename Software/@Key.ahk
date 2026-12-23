@@ -25,7 +25,8 @@
 
     SetTimer(PauseTimer, 66)
 
-    ClickTimer() {
+    ClickTimer()
+    {
         if ( Arg.rwin_click == 2 ) {
             MoveWindowDefault()
             MoveWindowDefault()
@@ -38,7 +39,8 @@
         Arg.rwin_click := 0
     }
 
-    PauseTimer() {
+    PauseTimer()
+    {
         if ( GetKeyState("RWin", "P") ) {
             Arg.rwin_press := Arg.rwin_press + 1
             if ( Arg.rwin_press >= 6) {
@@ -55,10 +57,11 @@
 }
 
 
+~RShift::Return
 
 ; 快捷键帮助
 ; 项目信息
-~RShift::
+~RShift Up::
 {
     Send "{Blind}{vkFF}"
 
@@ -81,7 +84,8 @@
 
     SetTimer(Timer, -500)
 
-    Timer() {
+    Timer()
+    {
         Global Arg
         if ( Arg.rshift_click == 1 ) {
             if ( Arg.status_show )
@@ -102,7 +106,8 @@
 
 
 ; F13 - F24
-~RAlt::{
+~RAlt::
+{
     Send "{Blind}{vkFF}"
     Global Arg
     GetActiveWindowInfo()
@@ -134,7 +139,8 @@
 
 
 ; 结束应用\进程
-#BackSpace::{
+#BackSpace::
+{
     GetActiveWindowInfo()
     ; 远程桌面切换到Windows时 结束远程桌面
     if ( window.process_name == "Explorer" ) {
@@ -158,7 +164,8 @@
 
 
 ; 结束进程
-#+BackSpace::{
+#+BackSpace::
+{
     GetActiveWindowInfo()
     if ( IsDesktops() )
         return
