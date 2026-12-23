@@ -1,7 +1,7 @@
 ﻿
 #Include *i Ctrl.Private.ahk
 
- >^q::Run LN("Config\Windows.qdr")
+ >^q::Run EXE("Q-Dir") " " LN("Config") "Windows.qdr"
  >^w::Run LN("Run") "#AppStore\Whiteboard.lnk"
  >^e::Run EXE("Everything")
  >^r::Run EXE("FFRenamePro")
