@@ -23,17 +23,5 @@
 >!8::Numpad8
 >!9::Numpad9
 
-RAlt & RWin::
-{
-    SendLevel 1
-    Send "{Pause}"
-    SendLevel 0
-}
-
-RAlt & RCtrl::
-{
-    SendLevel 1
-    Send "{Help}"
-    SendLevel 0
-    Arg.rctrl_click := -1
-}
+RAlt & RWin:: Send "^w"
+RAlt & RCtrl::Send "!{F4}"

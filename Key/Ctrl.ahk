@@ -1,31 +1,31 @@
 ﻿
 #Include *i Ctrl.Private.ahk
 
- >^q::Run EXE("Q-Dir") " " LN("Config") "Windows.qdr"
- >^w::Run LN("Run") "#AppStore\Whiteboard.lnk"
+ >^q::Return
+ >^w::Return
  >^e::Run EXE("Everything")
  >^r::Run EXE("FFRenamePro")
  >^t::Run EXE("Telegram")
  >^y::Return
  >^u::Return
  >^i::Return
- >^o::Run EXE("OneCommander")
+ >^o::Return
  >^p::Run EXE("PotPlayer")
 
- >^a::Run EXE("AntiMicroX")
- >^s::Run EXE("Sandboxie")
+ >^a::Return
+ >^s::Return
  >^d::Run EXE("DuplicateCleaner")
  >^f::Run EXE("FreeFileSync")
- >^g::Run EXE("Geek")
+ >^g::Return
  >^h::Run AHK " " AhkSpy
- >^j::Run EXE("JetBrains")
+ >^j::Return
  >^k::KeyHistory()
- >^l::Run "::{645FF040-5081-101B-9F08-00AA002F954E}::" ;回收站
+ >^l::Return
 
  >^z::Return
  >^x::Return
  >^c::Return
- >^v::Run EXE("Vpn")
+ >^v::Return
  >^b::Return
  >^n::Return
   ^m::Run EXE("Music")
@@ -34,16 +34,17 @@
  >^-::Run EXE("Notepad3")
  >^=::Run PSLMini LN("Script\Software") "VSCode.ps1 --profile #Temp ", Disk.Temp, "Hide"
 
- >^[::Run LNK("Download")
- >^]::Run LNK("Sync")
- >^\::Run LNK("ToDo")
+ >^[::Run EXE("FDM")
+ >^]::Run EXE("qBittorrent")
+ >^\::Run EXE("NeeView") " --folderlist=" Folders.Temp
 
->^`;::Run Folders.Temp
- >^'::Run Disk.Temp
+   >^`;::Run "::{645FF040-5081-101B-9F08-00AA002F954E}::" ;回收站
+    >^'::Run "::{20D04FE0-3AEA-1069-A2D8-08002B30309D}::" ;我的电脑
+>^Enter::Run EXE("Arke")
 
- >^,::Run EXE("FDM")
- >^.::Run EXE("qBittorrent")
- >^/::Run EXE("NeeView") " --folderlist=" Folders.Temp
+ >^,::Return
+ >^.::Return
+ >^/::Run EXE("Vpn")
 
   >^Up:: MoveWindowOffset(   0 , -10 )
 >^Down:: MoveWindowOffset(   0 , +10 )
@@ -56,26 +57,31 @@
 
 >^Space::Run WTBase
 
->^BackSpace::Run Disk.Admin
-
->^Enter::Run "::{20D04FE0-3AEA-1069-A2D8-08002B30309D}::" ;我的电脑
+>^BackSpace::Run EXE("Argus")
 
 >^Insert:: Run Disk.Software
 >^Delete:: Run Disk.Data
->^AppsKey::Run PSLMini LN("Script\Software") "VSCode.ps1 --profile #Default " LN("Config\VSCode") "Windows.code-workspace ", LN("Temp"), "Hide"
+>^AppsKey::VSCodeRun(LN("Config") "Windows.code-workspace")
 
->^CapsLock::{
-    ; command := PSLMini LN("Script\Software") "Chrome.ps1 chat.deepseek.com"
-    ; Run command, A_InitialWorkingDir, "Hide"
-    Run "D:\DeepSeek\DeepSeek Harness.exe"
-}
-
+>^CapsLock::Run EXE("DeepSeek")
 
 RCtrl & RShift::Run PSLMini LN("Script\Software") "Chrome.ps1",        Disk.Temp, "Hide"
 RCtrl & LShift::Run PSLMini LN("Script\Software") "ChromeDefault.ps1", Disk.Temp, "Hide"
 
-RCtrl & RWin::Send "^w"
-RCtrl & RAlt::Send "!{F4}"
+RCtrl & RWin::
+{
+    Arg.rctrl_click := -1
+    SendLevel 1
+    Send "{Help}"
+    SendLevel 0
+}
+RCtrl & RAlt::
+{
+    Arg.rctrl_click := -1
+    SendLevel 1
+    Send "{Pause}"
+    SendLevel 0
+}
 
 
 Arg.ctrl_show    := False
@@ -100,37 +106,11 @@ Arg.ctrl_content := ""
 CtrlTimer()
 {
     if ( Arg.rctrl_click == 1 ) {
-        if ( Arg.ctrl_show )
-            CtrlGui()
-        else if ( CheckWindowActive("Maye") )
+        if ( CheckWindowActive("Maye") )
             Send "{Esc}"
         Arg.rctrl_click := 0
     } else if ( Arg.rctrl_click == 2 ) {
         Run EXE("Maye")
-    } else if ( Arg.rctrl_click == 3 ) {
-        CtrlGui()
     }
     Arg.rctrl_click := 0
-}
-
-CtrlGui()
-{
-    if ( Arg.ctrl_show ) {
-        Try G.Destroy()
-        Arg.ctrl_show := False
-        return
-    }
-
-    if ( ! Arg.ctrl_content ) {
-        path := A_InitialWorkingDir . "\Key\Ctrl.help"
-        if ( FileExist(path) )
-            Arg.ctrl_content := FileRead(path, "`n UTF-8")
-    }
-
-    InitGui("Dark")
-
-    G.Add("Text", "-Center -Border", Arg.ctrl_content)
-    G.Show("NA Center")
-
-    Arg.ctrl_show := True
 }

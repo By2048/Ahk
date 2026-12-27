@@ -57,7 +57,8 @@
 <#'::Run HuntAndPeck . " /hint" ;当前应用
 
 ; 同步复制
-<#c::{
+<#c::
+{
     A_Clipboard := ""
     Send "^c"
     ClipWait(1)
@@ -68,8 +69,8 @@
 }
 
 ; 同步粘贴
-<#v::{
-    Global JQB
+<#v::
+{
     FileEncoding("UTF-8")
     origin := A_Clipboard
     if ( ! FileExist(JQB.Phone) ) {
