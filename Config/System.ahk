@@ -30,6 +30,9 @@ Loop ( Screens.Count )
 
 Screen := Screens.%Screens.Primary%
 
+OutputDebug "> Screen X " screen.w "x" screen.h " " screen.name
+
+
 ; 补全设置
 If ( Screens.Count == 1 )
 {

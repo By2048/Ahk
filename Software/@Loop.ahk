@@ -22,7 +22,7 @@ Loop {
     }
 
 
-    #Include *i @Loop.Snippet.ahk
+    #Include *i @Loop.Private.ahk
 
 
     if ( win_process_name == "ZipDialog" || win_process_name == "ZipMain" ) {

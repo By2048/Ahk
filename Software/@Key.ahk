@@ -57,8 +57,6 @@
 }
 
 
-~RShift::Return
-
 ; 快捷键帮助
 ; 项目信息
 ~RShift Up::
