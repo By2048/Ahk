@@ -43,7 +43,7 @@ NeeView :=
 
 #HotIf CheckWindowActive( "NeeView" )
 
-    Help::VSCodeWorkSpace("NeeView")
+    Help::VSCodeRun("A:\#Software\NeeView\ D:\NeeView\Scripts\")
 
     ~Delete::
     {

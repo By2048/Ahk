@@ -95,28 +95,22 @@ SnipasteImage(image:="", screen:="Screen")
 }
 
 
-VSCodeWorkSpace(path:="", profile:="Default")
+VSCodeRun(path:="", profile:="Default")
 {
     command := PSLMini " " VSCode
-
     if ( profile == "" )
         profile := "默认"
     if ( profile == "Default" )
-        profile := "#" profile
+        profile := "#Default"
     if ( profile == "Temp" )
-        profile := "#" profile
-
-    command .= " --profile " profile " "
-
-    if ( path ) {
-        if ( InStr(path, ":\") ) {
-            command .= path
-        } else {
-            workspace := "A:\Config\VSCode\" path ".code-workspace"
-            if ( FileExist(workspace) )
-                command .= workspace
-        }
-    }
-
+        profile := "#Temp"
+    command .= " --profile " profile " " path
     Run command, Folders.Temp, "Hide"
+}
+
+
+ChromeRun(url:="")
+{
+    command := PSLMini LN("Script\Software") "Chrome.ps1 " url
+    Run command, A_InitialWorkingDir, "Hide"
 }

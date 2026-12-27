@@ -91,7 +91,7 @@ RegisterPosition( "FSViewer_TBatchConvert.UnicodeClass_批量转换*"    , Posit
     ;  F10::Return ;切换焦点
     ;  F11::Return ;全屏
 
-    Help::VSCodeWorkSpace("FSViewer")
+    Help::VSCodeRun("A:\#Software\FSViewer\")
 
     FSViewer.move_win_top_bottom := "None"
 

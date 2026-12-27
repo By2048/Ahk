@@ -35,7 +35,7 @@ RegisterPosition( "VSCode" , Position("[Center][2]" , -10 , 1600) , "Backup"  )
 
 #HotIf CheckWindowActive("VSCode")
 
-    Help::VSCodeWorkSpace("VSCode")
+    Help::VSCodeRun("A:\#Software\VSCode\")
 
     ; ~*LShift::{
     ;     if InStr(A_PriorHotkey, "LShift")

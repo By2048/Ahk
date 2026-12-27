@@ -72,7 +72,7 @@ RegisterPosition( "Chrome" , win_pos , "Backup" )
         return
     }
 
-    Help::VSCodeWorkSpace("Chrome")
+    Help::VSCodeRun("Z:\Ahk\Software\Browser\ A:\#Software\Chrome\")
 
     ; ~RWin::Return
 

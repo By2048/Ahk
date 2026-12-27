@@ -119,3 +119,8 @@ RegisterPosition( "Maye" , Position(1000 , 900) )
 #HotIf CheckWindowActive("PiliPlus")
     NumLock::Send "{Esc}"
 #HotIf
+
+RegisterSoftware( "happ"  , "THS" )
+#HotIf CheckWindowActive( "THS" )
+    #BackSpace::Run PSLMini LN("Script\Tool") "THS-Close.ps1", Disk.Temp, "Hide"
+#HotIf
